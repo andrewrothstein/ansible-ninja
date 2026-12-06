@@ -1,8 +1,8 @@
 ---
 # defaults file for ninja
-ninja_ver: v1.12.1
+ninja_ver: v1.13.2
 ninja_mirror: https://github.com/ninja-build/ninja/releases/download
-ninja_os: linux
+ninja_os: '{{ "linux-aarch64" if ansible_architecture in ["aarch64", "arm64"] else "linux" }}'
 ninja_parent_install_dir: /usr/local
 ninja_checksums:
   v1.9.0:
@@ -47,3 +47,30 @@ ninja_checksums:
     mac: sha256:89a287444b5b3e98f88a945afa50ce937b8ffd1dcc59c555ad9b1baf855298c9
     # https://github.com/ninja-build/ninja/releases/download/v1.12.1/ninja-win.zip
     win: sha256:f550fec705b6d6ff58f2db3c374c2277a37691678d6aba463adcbb129108467a
+  v1.13.0:
+    # https://github.com/ninja-build/ninja/releases/download/v1.13.0/ninja-linux.zip
+    linux: sha256:46aa8ad0a431e9b6e39f6ca0abc47bf8b13be094e3ac7d0f6d39e94bbdc746f9
+    # https://github.com/ninja-build/ninja/releases/download/v1.13.0/ninja-linux-aarch64.zip
+    linux-aarch64: sha256:b2b2f956963ef6300841c253a7aa81c3e9e5dbd2ed059bee6f8bcd851b5bb096
+    # https://github.com/ninja-build/ninja/releases/download/v1.13.0/ninja-mac.zip
+    mac: sha256:229314c7ef65e9c11d19f84e5f4bb374105a4f21f64ed55e8f403df765ab52a7
+    # https://github.com/ninja-build/ninja/releases/download/v1.13.0/ninja-win.zip
+    win: sha256:beb3c1bfcd01d352cb46586a4677b0a49a93b7bb668cfa5d0695283e1d8efb61
+  v1.13.1:
+    # https://github.com/ninja-build/ninja/releases/download/v1.13.1/ninja-linux.zip
+    linux: sha256:0830252db77884957a1a4b87b05a1e2d9b5f658b8367f82999a941884cbe0238
+    # https://github.com/ninja-build/ninja/releases/download/v1.13.1/ninja-linux-aarch64.zip
+    linux-aarch64: sha256:740f1b9f9d8ae68438240a6a2f3f7a27fc8b1946d2024a6a6b25857ee877987b
+    # https://github.com/ninja-build/ninja/releases/download/v1.13.1/ninja-mac.zip
+    mac: sha256:da7797794153629aca5570ef7c813342d0be214ba84632af886856e8f0063dd9
+    # https://github.com/ninja-build/ninja/releases/download/v1.13.1/ninja-win.zip
+    win: sha256:26a40fa8595694dec2fad4911e62d29e10525d2133c9a4230b66397774ae25bf
+  v1.13.2:
+    # https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-linux.zip
+    linux: sha256:5749cbc4e668273514150a80e387a957f933c6ed3f5f11e03fb30955e2bbead6
+    # https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-linux-aarch64.zip
+    linux-aarch64: sha256:fd2cacc8050a7f12a16a2e48f9e06fca5c14fc4c2bee2babb67b58be17a607fc
+    # https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-mac.zip
+    mac: sha256:c99048673aa765960a99cf10c6ddb9f1fad506099ff0a0e137ad8960a88f321b
+    # https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-win.zip
+    win: sha256:07fc8261b42b20e71d1720b39068c2e14ffcee6396b76fb7a795fb460b78dc65

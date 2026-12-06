@@ -1,30 +1,40 @@
 #!/usr/bin/env sh
 set -e
-DIR=~/Downloads
 MIRROR=https://github.com/ninja-build/ninja/releases/download
+
+DIR=$(mktemp -d)
+trap 'rm -rf "$DIR"' EXIT
 
 dl()
 {
-    local ver=$1
-    local os=$2
-    local url=$MIRROR/$ver/ninja-${os}.zip
-    local lfile=$DIR/ninja-${ver}-${os}.zip
+    ver=$1
+    os=$2
+    url="$MIRROR/$ver/ninja-${os}.zip"
+    lfile="$DIR/ninja-${ver}-${os}.zip"
 
-    if [ ! -e $lfile ];
-    then
-        curl -sSLf -o $lfile $url
+    if ! curl -fsSL --proto '=https' --tlsv1.2 -o "$lfile" "$url"; then
+        echo "ERROR: failed to download $url" >&2
+        exit 1
+    fi
+    sum=$(sha256sum "$lfile" | awk '{print $1}')
+    if ! printf '%s' "$sum" | grep -Eq '^[0-9a-f]{64}$'; then
+        echo "ERROR: invalid sha256 for $url" >&2
+        exit 1
     fi
 
-    printf "    # %s\n" $url
-    printf "    %s: sha256:%s\n" $os $(sha256sum $lfile | awk '{print $1}')
+    printf "    # %s\n" "$url"
+    printf "    %s: sha256:%s\n" "$os" "$sum"
 }
 
 dl_ver() {
-    local ver=$1
-    printf "  %s:\n" $ver
-    dl $ver linux
-    dl $ver mac
-    dl $ver win
+    ver=$1
+    printf "  %s:\n" "$ver"
+    dl "$ver" linux
+    dl "$ver" linux-aarch64
+    dl "$ver" mac
+    dl "$ver" win
 }
 
-dl_ver ${1:-v1.12.1}
+for v in "${@:-v1.13.2}"; do
+    dl_ver "$v"
+done
